@@ -14,13 +14,13 @@ struct node *create_Node(){
     newnode->right = NULL;
     if(x ==-1){
         return 0;
-    }else{
+    }
         newnode->data = x;
         cout<<"Enter the data for left child of "<<x<<": ";
         newnode->left = create_Node();
         cout<<"Enter the data for right child of "<<x<<": ";
         newnode->right = create_Node();
-    }
+    
     return newnode;
 }
 int main(){
