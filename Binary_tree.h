@@ -23,9 +23,3 @@ struct node *create_Node(){
     
     return newnode;
 }
-int main(){
-    struct node *root = NULL;
-    root=0;
-    root = create_Node();
-    return 0;
-}

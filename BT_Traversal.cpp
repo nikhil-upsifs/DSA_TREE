@@ -1,10 +1,7 @@
 #include<iostream>
+#include"Binary_tree.h"
 using namespace std;
-struct node {
-    int data ;
-    struct node *left;
-    struct node *right;
-};
+
 
 void preorder(struct node *root){
     if(root!=NULL){
@@ -28,8 +25,9 @@ void postorder(struct node *root){
     }
 }
 
-void main (){
-    struct node *root ;
+int main (){
+    struct node *root = NULL;
+    root = create_Node();
     cout<<"Preorder is :";
     preorder(root);
     cout<<"\nInorder is :"; 
