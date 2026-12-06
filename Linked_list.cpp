@@ -13,22 +13,22 @@ public:
 class LinkedList {
 private:
     Node* head;
+    Node* temp;
 public:
     LinkedList() { // Constructor
         head = NULL;
+        temp = NULL;
     }
 
     void insert(int x) {
         Node* newnode = new Node(x);
         if (head == NULL) {
             head = newnode;
+            temp = newnode;
         }
         else {
-            Node* temp = head;
-            while (temp->next != NULL) {
-                temp = temp->next;
-            }
             temp->next = newnode;
+            temp = newnode;
         }
     }
     void display() {
