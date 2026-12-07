@@ -41,6 +41,13 @@ void preorder(struct node* root){
         preorder(root->right);
     }
 }
+void postorder(struct node* root){
+    if (root != nullptr){
+        postorder(root->left);
+        postorder(root->right);
+        cout<<root->data<<" ";
+    }
+}
 
 int main (){
     struct node* root=nullptr;
@@ -51,6 +58,8 @@ int main (){
     root = insert_node(root, 7);
     cout<<"\nInorder is :"; 
     inorder(root);
+    cout<<"\nPostorder is :"; 
+    postorder(root);
     cout<<"\nPreorder is :";
     preorder(root);
 }
