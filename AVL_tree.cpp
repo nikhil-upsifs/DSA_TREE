@@ -30,6 +30,16 @@ int get_balance(struct node* root){
     return get_height(root->left) - get_height(root->right);
 }
 
+struct node* rightRotation(node* root){
+
+}
+
+
+
+struct node* leftRotation(node* root){
+
+}
+
 struct node* insert_node(struct node* root, int data){
     if(root== nullptr){
         root = create_node(data);
@@ -66,15 +76,6 @@ struct node* insert_node(struct node* root, int data){
       }else{
         return root;
       }
-
-     
-     
-
-     
-
-    
-
-
 
 }
 
