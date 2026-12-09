@@ -22,6 +22,14 @@ int get_height(struct node* root){
     }
     return root->height;
 }
+
+int get_balance(struct node* root){
+    if(root == nullptr){
+        return 0;
+    }
+    return get_height(root->left) - get_height(root->right);
+}
+
 struct node* insert_node(struct node* root, int data){
     if(root== nullptr){
         root = create_node(data);
@@ -36,8 +44,37 @@ struct node* insert_node(struct node* root, int data){
     return root;
     // update the height of the current node
     root->height = 1 + max(get_height(root->left), get_height(root->right));
+
     // balance the tree
+     int balance = get_balance(root);
+
+     //left left case
+     if (balance>1 && data<root->left->data){
+        leftRotation(root);
+     //right right case
+      }else if(balance <-1 && root->right->data < data){
+        leftRotation(root);
+     //LR
+      }else if( balance >1 && root->left->data <data){
+        leftRotation(root->left);
+        rightRotation(root);
+        //RL
+      }else if (balance<-1 && root->right->data > data){
+        rightRotation(root->right);
+        leftRotation(root);
+        //no unbalance
+      }else{
+        return root;
+      }
+
+     
+     
+
+     
+
     
+
+
 
 }
 
