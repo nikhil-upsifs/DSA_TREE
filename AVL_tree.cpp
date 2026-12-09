@@ -16,7 +16,12 @@ struct node* create_node(int data){
     new_node->height = 1;
     return new_node;
 }
-
+int get_height(struct node* root){
+    if(root == nullptr){
+        return 0;
+    }
+    return root->height;
+}
 struct node* insert_node(struct node* root, int data){
     if(root== nullptr){
         root = create_node(data);
@@ -27,10 +32,13 @@ struct node* insert_node(struct node* root, int data){
     }
     else if (data > root->data){
         root->right = insert_node(root->right, data);
-    }else{
-        return root;
     }
     return root;
+    // update the height of the current node
+    root->height = 1 + max(get_height(root->left), get_height(root->right));
+    // balance the tree
+    
+
 }
 
 
