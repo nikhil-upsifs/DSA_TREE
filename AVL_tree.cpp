@@ -32,6 +32,7 @@ int get_balance(struct node* root){
 
 struct node* rightRotation(node* root){
 
+
 }
 
 
@@ -78,8 +79,6 @@ struct node* insert_node(struct node* root, int data){
       }
 
 }
-
-
 int main (){
     struct node* root = nullptr;
     root = insert_node(root, 10);  
