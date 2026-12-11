@@ -31,13 +31,26 @@ int get_balance(struct node* root){
 }
 
 struct node* rightRotation(node* root){
-
-
+    node* child = root->left;
+    node* childRight= child->right;
+    child->right =root;
+    root->left = childRight;
+    // update height
+    root->height = 1+ max(get_height(root->left),get_height(root->right));
+    child->height=1+ max(get_height(child->left),get_height(child->right));
+    return child;
 }
 
 
 
 struct node* leftRotation(node* root){
+    node* child= root->left ;
+    node* childLeft=child->left;
+    child->left = root;
+    root->right =childLeft;
+     root->height = 1+ max(get_height(root->left),get_height(root->right));
+    child->height=1+ max(get_height(child->left),get_height(child->right));
+    return child;
 
 }
 
@@ -61,18 +74,18 @@ struct node* insert_node(struct node* root, int data){
 
      //left left case
      if (balance>1 && data<root->left->data){
-        leftRotation(root);
+        return leftRotation(root);
      //right right case
       }else if(balance <-1 && root->right->data < data){
-        leftRotation(root);
+        return leftRotation(root);
      //LR
       }else if( balance >1 && root->left->data <data){
-        leftRotation(root->left);
-        rightRotation(root);
+        root->left=leftRotation(root->left);
+        return rightRotation(root);
         //RL
       }else if (balance<-1 && root->right->data > data){
-        rightRotation(root->right);
-        leftRotation(root);
+        root->right = rightRotation(root->right);
+        return leftRotation(root);
         
       }else{
         return root;
