@@ -44,7 +44,7 @@ struct node* rightRotation(node* root){
 
 
 struct node* leftRotation(node* root){
-    node* child= root->left ;
+    node* child= root->right ;
     node* childLeft=child->left;
     child->left = root;
     root->right =childLeft;
@@ -65,7 +65,6 @@ struct node* insert_node(struct node* root, int data){
     else if (data > root->data){
         root->right = insert_node(root->right, data);
     }
-    return root;
     // update the height of the current node
     root->height = 1 + max(get_height(root->left), get_height(root->right));
 
@@ -74,7 +73,7 @@ struct node* insert_node(struct node* root, int data){
 
      //left left case
      if (balance>1 && data<root->left->data){
-        return leftRotation(root);
+        return rightRotation(root);
      //right right case
       }else if(balance <-1 && root->right->data < data){
         return leftRotation(root);
