@@ -99,7 +99,7 @@ void inorder(struct node* root){
         inorder(root->right);
     }
 }
-}
+
 int main (){
     struct node* root = nullptr;
     root = insert_node(root, 10);  
