@@ -73,11 +73,19 @@ struct node* insert_node(struct node* root, int data){
       }else if (balance<-1 && root->right->data > data){
         rightRotation(root->right);
         leftRotation(root);
-        //no unbalance
+        
       }else{
         return root;
       }
 
+    }
+void inorder(struct node* root){
+    if (root != nullptr){
+        inorder(root->left);
+        cout<<root->data<<" ";
+        inorder(root->right);
+    }
+}
 }
 int main (){
     struct node* root = nullptr;
@@ -88,5 +96,6 @@ int main (){
     root = insert_node(root, 7);
     root = insert_node(root, 12);
     root = insert_node(root, 18);
+    inorder(root);
     return 0;
 }
